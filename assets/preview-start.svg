@@ -1,0 +1,54 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#06111F"/>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect x="52" y="44" width="720" height="170" rx="28" fill="#0D1E36" stroke="#204367"/>
+  <text x="92" y="96" fill="#8CA7C2" font-family="Space Grotesk, Arial, sans-serif" font-size="18" letter-spacing="3">CANVAS MAZE GAME</text>
+  <text x="92" y="156" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="56" font-weight="700">Maze Escape Protocol</text>
+  <text x="92" y="196" fill="#9FB5C9" font-family="Space Grotesk, Arial, sans-serif" font-size="22">Random mazes, escalating levels, timer pressure, and fog-of-war.</text>
+  <rect x="808" y="44" width="420" height="170" rx="28" fill="#0D1E36" stroke="#204367"/>
+  <text x="848" y="96" fill="#8CA7C2" font-family="Space Grotesk, Arial, sans-serif" font-size="18" letter-spacing="3">RUN CONTROLS</text>
+  <text x="848" y="144" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="700">Command Deck</text>
+  <rect x="848" y="172" width="160" height="44" rx="22" fill="#56F0B4"/>
+  <text x="887" y="200" fill="#06111F" font-family="Space Grotesk, Arial, sans-serif" font-size="20" font-weight="700">New Run</text>
+  <rect x="1024" y="172" width="168" height="44" rx="22" fill="#0A1730" stroke="#204367"/>
+  <text x="1057" y="200" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="20" font-weight="700">Retry Level</text>
+  <rect x="52" y="246" width="820" height="426" rx="30" fill="#0D1E36" stroke="#204367"/>
+  <rect x="82" y="314" width="760" height="328" rx="24" fill="#07111F" stroke="#204367"/>
+  <g opacity="0.38" stroke="#79C8FF" stroke-width="2">
+    <path d="M114 340H808V616H114V340Z"/>
+    <path d="M114 372H808"/>
+    <path d="M114 404H808"/>
+    <path d="M114 436H808"/>
+    <path d="M114 468H808"/>
+    <path d="M114 500H808"/>
+    <path d="M114 532H808"/>
+    <path d="M114 564H808"/>
+    <path d="M114 596H808"/>
+    <path d="M178 340V616"/>
+    <path d="M242 340V616"/>
+    <path d="M306 340V616"/>
+    <path d="M370 340V616"/>
+    <path d="M434 340V616"/>
+    <path d="M498 340V616"/>
+    <path d="M562 340V616"/>
+    <path d="M626 340V616"/>
+    <path d="M690 340V616"/>
+    <path d="M754 340V616"/>
+  </g>
+  <rect x="914" y="246" width="314" height="200" rx="28" fill="#0D1E36" stroke="#204367"/>
+  <text x="950" y="294" fill="#8CA7C2" font-family="Space Grotesk, Arial, sans-serif" font-size="18" letter-spacing="3">MISSION START</text>
+  <text x="950" y="348" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="38" font-weight="700">Escape every maze</text>
+  <text x="950" y="390" fill="#9FB5C9" font-family="Space Grotesk, Arial, sans-serif" font-size="20">Fresh DFS-generated mazes</text>
+  <text x="950" y="420" fill="#9FB5C9" font-family="Space Grotesk, Arial, sans-serif" font-size="20">Five escalating levels</text>
+  <rect x="914" y="472" width="314" height="200" rx="28" fill="#0D1E36" stroke="#204367"/>
+  <text x="950" y="518" fill="#8CA7C2" font-family="Space Grotesk, Arial, sans-serif" font-size="18" letter-spacing="3">TELEMETRY</text>
+  <text x="950" y="560" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="700">Score 0</text>
+  <text x="950" y="600" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="700">Elapsed 00:00.0</text>
+  <text x="950" y="640" fill="#EEF6FF" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="700">Moves 0</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#081529"/>
+      <stop offset="1" stop-color="#04111D"/>
+    </linearGradient>
+  </defs>
+</svg>

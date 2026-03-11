@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Escape Protocol</title>
+    <meta
+      name="description"
+      content="A multi-level maze escape game with random maze generation, timer pressure, scoring, and animated canvas movement."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <section class="hero-copy panel">
+          <p class="eyebrow">Canvas Maze Game</p>
+          <h1>Maze Escape Protocol</h1>
+          <p class="lead">
+            Break through five increasingly hostile labyrinths, race the clock
+            when pressure kicks in, and post the cleanest run you can.
+          </p>
+          <div class="hero-tags">
+            <span>Random maze every run</span>
+            <span>Five escalating levels</span>
+            <span>Timer and score tracking</span>
+            <span>Fog of war in late game</span>
+          </div>
+        </section>
+
+        <section class="hero-actions panel">
+          <div>
+            <p class="eyebrow">Run Controls</p>
+            <h2>Command Deck</h2>
+          </div>
+
+          <div class="button-row">
+            <button id="restart-run" class="primary-button" type="button">
+              New Run
+            </button>
+            <button id="retry-level" class="ghost-button" type="button">
+              Retry Level
+            </button>
+          </div>
+
+          <div class="status-card">
+            <span>Status</span>
+            <strong id="status-value">Awaiting launch</strong>
+          </div>
+        </section>
+      </header>
+
+      <main class="layout">
+        <section class="stage-column">
+          <article class="panel stage-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Live Maze</p>
+                <h2 id="level-heading">Level 1</h2>
+              </div>
+              <div class="section-meta">
+                <span id="level-name">Orientation Grid</span>
+                <span id="maze-size">10 x 10</span>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas
+                id="maze-canvas"
+                width="640"
+                height="640"
+                aria-label="Maze game board"
+              ></canvas>
+            </div>
+
+            <div class="legend-row">
+              <div class="legend-chip">
+                <span class="dot start-dot"></span>
+                <span>Start node</span>
+              </div>
+              <div class="legend-chip">
+                <span class="dot exit-dot"></span>
+                <span>Exit gate</span>
+              </div>
+              <div class="legend-chip">
+                <span class="dot player-dot"></span>
+                <span>Player unit</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="hud-column">
+          <article class="panel stats-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Run Metrics</p>
+                <h2>Telemetry</h2>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card accent-card">
+                <span>Score</span>
+                <strong id="score-value">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Best Score</span>
+                <strong id="best-score-value">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Elapsed</span>
+                <strong id="timer-value">00:00.0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Time Limit</span>
+                <strong id="time-limit-value">No limit</strong>
+              </div>
+              <div class="stat-card">
+                <span>Moves</span>
+                <strong id="moves-value">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Shortest Path</span>
+                <strong id="path-value">0</strong>
+              </div>
+              <div class="stat-card">
+                <span>Current Level</span>
+                <strong id="level-value">1 / 5</strong>
+              </div>
+              <div class="stat-card">
+                <span>Fastest Full Run</span>
+                <strong id="fastest-run-value">--</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel briefing-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Level Briefing</p>
+                <h2 id="briefing-title">Orientation Grid</h2>
+              </div>
+            </div>
+
+            <p id="briefing-text" class="briefing-text">
+              Learn the controls, read the walls, and find the cleanest route to
+              the exit gate.
+            </p>
+          </article>
+
+          <article class="panel controls-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Controls</p>
+                <h2>Navigation Map</h2>
+              </div>
+            </div>
+
+            <ul class="controls-list">
+              <li><kbd>W</kbd><span>Move up</span></li>
+              <li><kbd>A</kbd><span>Move left</span></li>
+              <li><kbd>S</kbd><span>Move down</span></li>
+              <li><kbd>D</kbd><span>Move right</span></li>
+              <li><kbd>Arrows</kbd><span>Alternative movement</span></li>
+              <li><kbd>Enter</kbd><span>Confirm overlay action</span></li>
+              <li><kbd>R</kbd><span>Retry current level</span></li>
+            </ul>
+          </article>
+
+          <article class="panel records-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Progress</p>
+                <h2>Completed Splits</h2>
+              </div>
+            </div>
+
+            <ol id="history-list" class="history-list">
+              <li>No levels cleared yet.</li>
+            </ol>
+          </article>
+        </aside>
+      </main>
+    </div>
+
+    <div id="overlay" class="overlay visible" role="dialog" aria-live="polite">
+      <div class="overlay-card">
+        <p id="overlay-eyebrow" class="eyebrow">Mission Start</p>
+        <h2 id="overlay-title">Escape every maze</h2>
+        <p id="overlay-description" class="overlay-description">
+          Generate a new run, move with WASD or the arrow keys, and reach the
+          exit on the far side of each maze.
+        </p>
+
+        <div id="overlay-summary" class="overlay-summary"></div>
+
+        <div class="button-row overlay-actions">
+          <button id="primary-action" class="primary-button" type="button">
+            Start Run
+          </button>
+          <button
+            id="secondary-action"
+            class="ghost-button hidden"
+            type="button"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
